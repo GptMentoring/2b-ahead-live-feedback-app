@@ -14,9 +14,9 @@ import type { Firestore } from "firebase/firestore";
 
 /**
  * Validates that all required Firebase environment variables are present
- * @throws Error if any required environment variable is missing
+ * Returns true if valid, false if running in demo mode
  */
-function validateFirebaseConfig(): void {
+function validateFirebaseConfig(): boolean {
   const requiredVars = [
     'VITE_FIREBASE_API_KEY',
     'VITE_FIREBASE_AUTH_DOMAIN',
@@ -29,15 +29,18 @@ function validateFirebaseConfig(): void {
   const missing = requiredVars.filter(varName => !import.meta.env[varName]);
 
   if (missing.length > 0) {
-    throw new Error(
-      `Missing required Firebase environment variables: ${missing.join(', ')}\n\n` +
-      'Please ensure you have:\n' +
-      '1. Created a .env file from .env.example\n' +
-      '2. Added your Firebase configuration values\n' +
-      '3. Restarted the development server\n\n' +
+    console.warn(
+      '⚠️ Running in DEMO MODE - Firebase not configured\n\n' +
+      `Missing environment variables: ${missing.join(', ')}\n\n` +
+      'To enable full functionality:\n' +
+      '1. Create a .env file from .env.example\n' +
+      '2. Add your Firebase configuration values\n' +
+      '3. Restart the development server\n\n' +
       'See README.md for detailed setup instructions.'
     );
+    return false;
   }
+  return true;
 }
 
 /**
@@ -53,29 +56,30 @@ const firebaseConfig = {
 };
 
 // Validate configuration before initializing Firebase
-validateFirebaseConfig();
+const isConfigValid = validateFirebaseConfig();
 
 /**
  * Initialized Firebase application instance
  */
-let app: FirebaseApp;
-let db: Firestore;
+let app: FirebaseApp | null = null;
+let db: Firestore | null = null;
 
-try {
-  app = initializeApp(firebaseConfig);
-  db = getFirestore(app);
+if (isConfigValid) {
+  try {
+    app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
 
-  // Log successful initialization in development mode
-  if (import.meta.env.VITE_DEBUG_MODE === 'true') {
-    console.log('✅ Firebase initialized successfully');
-    console.log('📊 Project ID:', firebaseConfig.projectId);
+    // Log successful initialization in development mode
+    if (import.meta.env.VITE_DEBUG_MODE === 'true') {
+      console.log('✅ Firebase initialized successfully');
+      console.log('📊 Project ID:', firebaseConfig.projectId);
+    }
+  } catch (error) {
+    console.error('❌ Firebase initialization failed:', error);
+    console.warn('Running in demo mode without Firebase');
   }
-} catch (error) {
-  console.error('❌ Firebase initialization failed:', error);
-  throw new Error(
-    'Failed to initialize Firebase. Please check your configuration.\n' +
-    'Error: ' + (error instanceof Error ? error.message : String(error))
-  );
+} else {
+  console.log('🎭 Demo Mode: App running without Firebase backend');
 }
 
 /**

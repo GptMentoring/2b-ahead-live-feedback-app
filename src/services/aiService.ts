@@ -9,7 +9,7 @@ export const aiService = {
 
   async analyzeText(text: string): Promise<TextAnalysis> {
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || '' });
       const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
         contents: `Analysiere den folgenden Text und gib mir:
@@ -132,7 +132,7 @@ Text: "${text}"`,
         return ["Keine Textantworten vorhanden für Insights-Extraktion."];
       }
 
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || '' });
       const response = await ai.models.generateContent({
         model: 'gemini-3-pro-preview',
         contents: `Analysiere die folgenden Feedback-Antworten aus der Session "${sessionTitle}" und extrahiere die 5 wichtigsten Erkenntnisse (Key Insights).
@@ -179,7 +179,7 @@ Die Insights sollen:
         return [];
       }
 
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || '' });
       const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
         contents: `Analysiere die folgenden Antworten und identifiziere die 3-5 häufigsten Themen, die wiederholt erwähnt werden.
@@ -226,7 +226,7 @@ Die Themen sollen:
         return [];
       }
 
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || '' });
       const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
         contents: `Analysiere die folgenden Feedback-Antworten und identifiziere die TOP 3 Bedenken, Probleme oder Kritikpunkte.
@@ -264,7 +264,7 @@ Die Concerns sollen:
     keyInsights: string[]
   ): Promise<string[]> {
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || '' });
       const response = await ai.models.generateContent({
         model: 'gemini-3-pro-preview',
         contents: `Basierend auf dem Feedback aus der Session "${sessionTitle}" und den folgenden Key Insights, erstelle 5 konkrete Handlungsempfehlungen für den Mentor.
@@ -305,7 +305,7 @@ Die Empfehlungen sollen:
     analytics: SessionAnalytics
   ): Promise<string> {
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || '' });
       const response = await ai.models.generateContent({
         model: 'gemini-3-pro-preview',
         contents: `Erstelle eine prägnante Zusammenfassung der Live-Feedback-Session.
@@ -450,7 +450,7 @@ Die Zusammenfassung soll die wichtigsten Erkenntnisse und die allgemeine Stimmun
         };
       }
 
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || '' });
       const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
         contents: `Analysiere die Antworten auf die folgende Frage und gib mir eine kurze Zusammenfassung (2-3 Sätze) und 2-3 Insights.
