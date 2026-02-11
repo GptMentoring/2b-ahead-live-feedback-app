@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend, Tooltip } from 'recharts';
 import { TrendingUp, TrendingDown, Minus, Award } from 'lucide-react';
-import { MentorSession, SessionAnalytics } from '../../types';
+import type { MentorSession, SessionAnalytics } from '../../types';
 import { dbService } from '../../services/dbService';
 
 interface SessionComparisonProps {
@@ -208,7 +208,7 @@ export const SessionComparison: React.FC<SessionComparisonProps> = ({
                 <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">
                   Metrik
                 </th>
-                {comparisons.map((comp, idx) => (
+                {comparisons.map((_, idx) => (
                   <th key={idx} className="px-4 py-3 text-center text-sm font-semibold text-gray-900">
                     Session {idx + 1}
                   </th>

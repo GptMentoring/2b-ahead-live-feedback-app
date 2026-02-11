@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Question, QuestionType } from '../../types/index';
+import { useState } from 'react';
+import type { Question, QuestionType } from '../../types/index';
 
 interface QuestionBuilderProps {
   question?: Question;

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { SessionList } from '../components/mentor';
 import { Button, Card, CardHeader, CardBody, Loader } from '../components/shared';
-import { MentorSession } from '../types';
+import type { MentorSession } from '../types';
 import { dbService } from '../services/dbService';
 import { LOGO_URL } from '../constants';
 
@@ -54,16 +54,29 @@ const MentorDashboard: React.FC = () => {
     setStats({ total, active, draft, ended, totalResponses });
   };
 
-  const handleSessionClick = (sessionId: string) => {
-    navigate(`/mentor/session/${sessionId}`);
-  };
-
   const handleCreateSession = () => {
     navigate('/mentor/create');
   };
 
   const handleTemplates = () => {
     navigate('/mentor/templates');
+  };
+
+  const handleDeleteSession = async (sessionId: string) => {
+    if (window.confirm('Session wirklich löschen?')) {
+      await dbService.deleteSession(sessionId);
+      loadSessions();
+    }
+  };
+
+  const handleStartSession = async (sessionId: string) => {
+    await dbService.updateSessionStatus(sessionId, 'active');
+    loadSessions();
+  };
+
+  const handleEndSession = async (sessionId: string) => {
+    await dbService.updateSessionStatus(sessionId, 'ended');
+    loadSessions();
   };
 
   return (
@@ -207,7 +220,12 @@ const MentorDashboard: React.FC = () => {
                 <Button onClick={handleCreateSession}>Jetzt Session erstellen</Button>
               </div>
             ) : (
-              <SessionList sessions={sessions} onSessionClick={handleSessionClick} />
+              <SessionList
+                sessions={sessions}
+                onDeleteSession={handleDeleteSession}
+                onStartSession={handleStartSession}
+                onEndSession={handleEndSession}
+              />
             )}
           </CardBody>
         </Card>

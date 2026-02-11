@@ -1,5 +1,5 @@
 
-import { Response, Answer, NPSBreakdown, ChartDataPoint } from '../types';
+import type { Response, NPSBreakdown, ChartDataPoint } from '../types';
 
 export const utils = {
   // ============================================

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from 'recharts';
+import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from 'recharts';
 import { Activity, TrendingUp, Users, Clock, Zap } from 'lucide-react';
-import { Response } from '../../types';
+import type { Response } from '../../types';
 import { dbService } from '../../services/dbService';
 import { aiService } from '../../services/aiService';
 

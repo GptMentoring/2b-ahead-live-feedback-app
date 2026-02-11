@@ -7,8 +7,10 @@
  * Environment variables are loaded via Vite's import.meta.env
  */
 
-import { initializeApp, FirebaseApp } from "firebase/app";
-import { getFirestore, Firestore } from "firebase/firestore";
+import { initializeApp } from "firebase/app";
+import type { FirebaseApp } from "firebase/app";
+import { getFirestore } from "firebase/firestore";
+import type { Firestore } from "firebase/firestore";
 
 /**
  * Validates that all required Firebase environment variables are present

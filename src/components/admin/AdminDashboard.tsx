@@ -11,15 +11,15 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
+  // Legend, // unused
   ResponsiveContainer
 } from 'recharts';
 import { Card, CardHeader, CardBody } from '../shared/Card';
 import { Button } from '../shared/Button';
-import { Badge } from '../shared/Badge';
+// import { Badge } from '../shared/Badge'; // unused
 import { Loader } from '../shared/Loader';
 import { dbService } from '../../services/dbService';
-import { MentorSession, Response, SessionAnalytics, Mentor } from '../../types';
+import type { MentorSession, Response, SessionAnalytics, Mentor } from '../../types';
 
 interface DashboardStats {
   totalSessions: number;
@@ -46,7 +46,7 @@ export const AdminDashboard: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [sessions, setSessions] = useState<MentorSession[]>([]);
   const [responses, setResponses] = useState<Map<string, Response[]>>(new Map());
-  const [analytics, setAnalytics] = useState<Map<string, SessionAnalytics>>(new Map());
+  const [/* analytics */, setAnalytics] = useState<Map<string, SessionAnalytics>>(new Map());
   const [mentors, setMentors] = useState<Mentor[]>([]);
   const [timeFilter, setTimeFilter] = useState<number>(30);
   const [mentorFilter, setMentorFilter] = useState<string>('all');
@@ -452,7 +452,7 @@ export const AdminDashboard: React.FC = () => {
                   fill="#8884d8"
                   dataKey="value"
                 >
-                  {sessionStatusBreakdown.map((entry, index) => (
+                  {sessionStatusBreakdown.map((_entry, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>

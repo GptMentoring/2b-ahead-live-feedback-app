@@ -29,7 +29,7 @@ export const qrService = {
     }
   },
 
-  async generateSessionQRCode(sessionId: string, accessCode: string): Promise<string> {
+  async generateSessionQRCode(_sessionId: string, accessCode: string): Promise<string> {
     try {
       const baseUrl = window.location.origin + window.location.pathname;
       const sessionUrl = `${baseUrl}#/join/${accessCode}`;

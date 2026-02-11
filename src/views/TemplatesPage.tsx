@@ -2,13 +2,13 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SessionTemplates } from '../components/mentor';
 import { Button } from '../components/shared';
-import { SessionTemplate } from '../types';
+import type { SessionTemplate } from '../types';
 import { LOGO_URL } from '../constants';
 
 const TemplatesPage: React.FC = () => {
   const navigate = useNavigate();
 
-  const handleTemplateSelect = (template: SessionTemplate) => {
+  const handleCreateFromTemplate = async (template: SessionTemplate) => {
     // Navigate to create page with template data
     navigate('/mentor/create', { state: { template } });
   };
@@ -68,7 +68,7 @@ const TemplatesPage: React.FC = () => {
           </div>
 
           {/* Templates Component */}
-          <SessionTemplates onSelectTemplate={handleTemplateSelect} />
+          <SessionTemplates onCreateFromTemplate={handleCreateFromTemplate} />
         </div>
       </div>
     </div>

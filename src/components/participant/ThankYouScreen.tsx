@@ -11,7 +11,7 @@ interface ThankYouScreenProps {
 
 export default function ThankYouScreen({
   session,
-  showResults = false,
+  showResults: _showResults = false,
   onNewResponse
 }: ThankYouScreenProps) {
   const [viewingResults, setViewingResults] = useState(false);

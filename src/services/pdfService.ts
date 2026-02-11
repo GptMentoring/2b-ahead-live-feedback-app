@@ -1,7 +1,7 @@
 
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import { MentorSession, Response, SessionAnalytics, ChartDataPoint, NPSBreakdown } from '../types';
+import type { MentorSession, Response, SessionAnalytics } from '../types';
 import { utils } from './utils';
 
 export const pdfService = {
@@ -225,7 +225,7 @@ export const pdfService = {
           doc.setFontSize(9);
           doc.setTextColor(71, 85, 105);
           const sampleAnswers = questionAnswers.slice(0, 5);
-          sampleAnswers.forEach((answer, idx) => {
+          sampleAnswers.forEach((answer) => {
             if (yPosition > 275) {
               doc.addPage();
               yPosition = 20;

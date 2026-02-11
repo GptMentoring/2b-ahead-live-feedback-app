@@ -56,7 +56,24 @@ export const SentimentChart: React.FC<SentimentChartProps> = ({
     }
   ].filter(item => item.value > 0);
 
-  const CustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }: any) => {
+  const CustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }: {
+    cx?: number;
+    cy?: number;
+    midAngle?: number;
+    innerRadius?: number;
+    outerRadius?: number;
+    percent?: number;
+  }) => {
+    if (
+      cx === undefined ||
+      cy === undefined ||
+      midAngle === undefined ||
+      innerRadius === undefined ||
+      outerRadius === undefined ||
+      percent === undefined
+    ) {
+      return null;
+    }
     if (!showPercentages) return null;
 
     const RADIAN = Math.PI / 180;
@@ -87,12 +104,15 @@ export const SentimentChart: React.FC<SentimentChartProps> = ({
             <XAxis dataKey="name" />
             <YAxis />
             <Tooltip
-              formatter={(value: number) => [
-                showPercentages
-                  ? `${value} (${((value / total) * 100).toFixed(1)}%)`
-                  : value,
-                'Anzahl'
-              ]}
+              formatter={(value) => {
+                const numValue = value as number;
+                return [
+                  showPercentages
+                    ? `${numValue} (${((numValue / total) * 100).toFixed(1)}%)`
+                    : numValue,
+                  'Anzahl'
+                ];
+              }}
             />
             <Legend />
             <Bar dataKey="value" name="Anzahl">
@@ -150,12 +170,15 @@ export const SentimentChart: React.FC<SentimentChartProps> = ({
             ))}
           </Pie>
           <Tooltip
-            formatter={(value: number) => [
-              showPercentages
-                ? `${value} (${((value / total) * 100).toFixed(1)}%)`
-                : value,
-              'Anzahl'
-            ]}
+            formatter={(value) => {
+              const numValue = value as number;
+              return [
+                showPercentages
+                  ? `${numValue} (${((numValue / total) * 100).toFixed(1)}%)`
+                  : numValue,
+                'Anzahl'
+              ];
+            }}
           />
           <Legend />
         </PieChart>

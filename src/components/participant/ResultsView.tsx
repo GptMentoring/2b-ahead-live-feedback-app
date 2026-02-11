@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import type { MentorSession, SessionAnalytics, ChartDataPoint } from '../../types';
+import type { MentorSession, SessionAnalytics } from '../../types';
 import './ResultsView.css';
 
 interface ResultsViewProps {

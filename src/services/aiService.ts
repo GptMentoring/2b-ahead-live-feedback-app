@@ -1,6 +1,6 @@
 
 import { GoogleGenAI } from "@google/genai";
-import { Response, TextAnalysis, SentimentType, SessionAnalytics } from "../types";
+import type { Response, TextAnalysis, SentimentType, SessionAnalytics } from "../types";
 
 export const aiService = {
   // ============================================
@@ -32,7 +32,7 @@ Text: "${text}"`,
         },
       });
 
-      const result = JSON.parse(response.text);
+      const result = JSON.parse(response.text || '{}');
       return {
         text,
         sentiment: result.sentiment as SentimentType,
@@ -152,7 +152,7 @@ Die Insights sollen:
         },
       });
 
-      const insights = JSON.parse(response.text);
+      const insights = JSON.parse(response.text || '[]');
       return Array.isArray(insights) ? insights.slice(0, 5) : [];
     } catch (error) {
       console.error("Key Insights Extraction Error:", error);
@@ -199,7 +199,7 @@ Die Themen sollen:
         },
       });
 
-      const themes = JSON.parse(response.text);
+      const themes = JSON.parse(response.text || '[]');
       return Array.isArray(themes) ? themes : [];
     } catch (error) {
       console.error("Common Themes Extraction Error:", error);
@@ -246,7 +246,7 @@ Die Concerns sollen:
         },
       });
 
-      const concerns = JSON.parse(response.text);
+      const concerns = JSON.parse(response.text || '[]');
       return Array.isArray(concerns) ? concerns.slice(0, 3) : [];
     } catch (error) {
       console.error("Top Concerns Extraction Error:", error);
@@ -287,7 +287,7 @@ Die Empfehlungen sollen:
         },
       });
 
-      const recommendations = JSON.parse(response.text);
+      const recommendations = JSON.parse(response.text || '[]');
       return Array.isArray(recommendations) ? recommendations.slice(0, 5) : [];
     } catch (error) {
       console.error("Recommendations Generation Error:", error);
@@ -333,7 +333,7 @@ Die Zusammenfassung soll die wichtigsten Erkenntnisse und die allgemeine Stimmun
         },
       });
 
-      return response.text;
+      return response.text || '';
     } catch (error) {
       console.error("Session Summary Generation Error:", error);
       return `Fehler bei der Generierung der Session-Zusammenfassung. Die Session "${session.title}" hatte ${responses.length} Teilnehmer.`;
@@ -347,7 +347,7 @@ Die Zusammenfassung soll die wichtigsten Erkenntnisse und die allgemeine Stimmun
   async generateFullAnalytics(
     sessionId: string,
     sessionTitle: string,
-    sessionDescription: string | undefined,
+    _sessionDescription: string | undefined,
     responses: Response[]
   ): Promise<Partial<SessionAnalytics>> {
     try {
@@ -470,7 +470,7 @@ Antworte im folgenden JSON-Format:
         },
       });
 
-      const result = JSON.parse(response.text);
+      const result = JSON.parse(response.text || '{}');
       return {
         summary: result.summary || "Keine Zusammenfassung verfügbar.",
         insights: Array.isArray(result.insights) ? result.insights : []

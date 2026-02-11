@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { MentorSession, Response, Question, NPSBreakdown, ChartDataPoint } from '../../types/index';
-import { BarChart, Bar, PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import type { MentorSession, Response, Question, NPSBreakdown, ChartDataPoint } from '../../types/index';
+import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface LiveResultsViewProps {
   session: MentorSession;
@@ -168,7 +168,7 @@ export default function LiveResultsView({ session }: LiveResultsViewProps) {
 
   const renderQuestionResults = (question: Question) => {
     const responseCount = getResponseCount(question.id);
-    const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'];
+    // const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899']; // unused
 
     return (
       <div key={question.id} className="bg-white rounded-lg border border-gray-200 p-6">

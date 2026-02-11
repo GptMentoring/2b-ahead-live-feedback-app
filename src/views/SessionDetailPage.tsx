@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { SessionDetail } from '../components/mentor';
 import { Button, Loader } from '../components/shared';
-import { MentorSession } from '../types';
+import type { MentorSession } from '../types';
 import { dbService } from '../services/dbService';
 import { LOGO_URL } from '../constants';
 
@@ -48,8 +48,21 @@ const SessionDetailPage: React.FC = () => {
     }
   };
 
-  const handleSessionUpdate = (updatedSession: MentorSession) => {
-    setSession(updatedSession);
+  const handleStartSession = async (sessionId: string) => {
+    await dbService.updateSessionStatus(sessionId, 'active');
+    loadSession();
+  };
+
+  const handleEndSession = async (sessionId: string) => {
+    await dbService.updateSessionStatus(sessionId, 'ended');
+    loadSession();
+  };
+
+  const handleDeleteSession = async (sessionId: string) => {
+    if (window.confirm('Session wirklich löschen?')) {
+      await dbService.deleteSession(sessionId);
+      navigate('/mentor');
+    }
   };
 
   const handleBack = () => {
@@ -124,7 +137,12 @@ const SessionDetailPage: React.FC = () => {
 
       {/* Session Detail Component */}
       <div className="container mx-auto px-4 py-8">
-        <SessionDetail session={session} onUpdate={handleSessionUpdate} />
+        <SessionDetail
+          session={session}
+          onStartSession={handleStartSession}
+          onEndSession={handleEndSession}
+          onDeleteSession={handleDeleteSession}
+        />
       </div>
     </div>
   );

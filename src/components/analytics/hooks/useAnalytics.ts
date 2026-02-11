@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { SessionAnalytics, Response, MentorSession } from '../../../types';
+import type { SessionAnalytics, Response, MentorSession } from '../../../types';
 import { dbService } from '../../../services/dbService';
 import { aiService } from '../../../services/aiService';
 

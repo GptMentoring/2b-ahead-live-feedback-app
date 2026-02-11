@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { TrendingUp, Calendar, Lightbulb } from 'lucide-react';
-import { MentorSession, SessionAnalytics } from '../../types';
 import { dbService } from '../../services/dbService';
 
 interface TrendAnalysisProps {
@@ -97,7 +96,7 @@ export const TrendAnalysis: React.FC<TrendAnalysisProps> = ({
 
   // Calculate moving average
   const calculateMovingAverage = (data: TrendDataPoint[], key: keyof TrendDataPoint, window: number = 3) => {
-    return data.map((point, index) => {
+    return data.map((_point, index) => {
       if (index < window - 1) return null;
 
       const sum = data

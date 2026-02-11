@@ -3,16 +3,32 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { CreateSession } from '../components/mentor';
 import { Button } from '../components/shared';
-import { MentorSession } from '../types';
+import type { MentorSession } from '../types';
 import { LOGO_URL } from '../constants';
 
 const CreateSessionPage: React.FC = () => {
   const navigate = useNavigate();
   const { mentor } = useAuth();
 
-  const handleSessionCreated = (session: MentorSession) => {
-    // Redirect to session detail page
-    navigate(`/mentor/session/${session.id}`);
+  const handleCreateSession = async (sessionData: {
+    title: string;
+    description: string;
+    questions: any[];
+    settings: any;
+  }) => {
+    const newSession: MentorSession = {
+      id: `session_${Date.now()}`,
+      mentorId: mentor?.id || '',
+      title: sessionData.title,
+      description: sessionData.description,
+      questions: sessionData.questions,
+      settings: sessionData.settings,
+      status: 'draft',
+      accessCode: Math.floor(100000 + Math.random() * 900000).toString(),
+      createdAt: Date.now()
+    };
+    await import('../services/dbService').then(({ dbService }) => dbService.saveSession(newSession));
+    navigate(`/mentor/session/${newSession.id}`);
   };
 
   const handleBack = () => {
@@ -51,8 +67,7 @@ const CreateSessionPage: React.FC = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
           <CreateSession
-            mentorId={mentor?.id || ''}
-            onSessionCreated={handleSessionCreated}
+            onCreateSession={handleCreateSession}
           />
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Question, SessionSettings } from '../../types/index';
+import type { Question, SessionSettings } from '../../types/index';
 import QuestionBuilder from './QuestionBuilder';
 
 interface CreateSessionProps {

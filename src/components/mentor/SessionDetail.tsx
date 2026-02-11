@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
-import { MentorSession, SessionStatus } from '../../types/index';
+import type { MentorSession, SessionStatus } from '../../types/index';
 import LiveResultsView from './LiveResultsView';
 
 interface SessionDetailProps {

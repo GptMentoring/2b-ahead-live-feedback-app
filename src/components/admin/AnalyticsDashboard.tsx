@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  LineChart,
-  Line,
+  // LineChart, // unused
+  // Line, // unused
   BarChart,
   Bar,
   RadarChart,
@@ -20,8 +20,8 @@ import { Card, CardHeader, CardBody } from '../shared/Card';
 import { Button } from '../shared/Button';
 import { Loader } from '../shared/Loader';
 import { dbService } from '../../services/dbService';
-import { aiService } from '../../services/aiService';
-import { MentorSession, Response, SessionAnalytics, Mentor } from '../../types';
+// import { aiService } from '../../services/aiService'; // unused
+import type { MentorSession, Response, SessionAnalytics, Mentor } from '../../types';
 
 interface SessionComparison {
   session: MentorSession;
@@ -531,7 +531,7 @@ export const AnalyticsDashboard: React.FC = () => {
             </CardHeader>
             <CardBody>
               <div className="space-y-6">
-                {comparisons.map((comp, index) => (
+                {comparisons.map((comp, /* index */) => (
                   <div
                     key={comp.session.id}
                     className="p-6 bg-gray-50 rounded-2xl"

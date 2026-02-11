@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine } from 'recharts';
 import { TrendingUp, Award, Target, AlertCircle } from 'lucide-react';
-import { SessionAnalytics } from '../../types';
+import type { SessionAnalytics } from '../../types';
 import { dbService } from '../../services/dbService';
 
 interface BenchmarkViewProps {

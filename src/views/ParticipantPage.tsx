@@ -4,7 +4,7 @@ import JoinSession from '../components/participant/JoinSession';
 import FeedbackForm from '../components/participant/FeedbackForm';
 import ThankYouScreen from '../components/participant/ThankYouScreen';
 import { Loader } from '../components/shared';
-import { MentorSession, Response } from '../types';
+import type { MentorSession, Response } from '../types';
 import { dbService } from '../services/dbService';
 import { LOGO_URL } from '../constants';
 

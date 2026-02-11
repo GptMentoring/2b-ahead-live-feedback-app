@@ -6,7 +6,7 @@ import { Modal } from '../shared/Modal';
 import { Loader } from '../shared/Loader';
 import { Badge } from '../shared/Badge';
 import { dbService } from '../../services/dbService';
-import { Mentor, MentorSession } from '../../types';
+import type { Mentor } from '../../types';
 
 interface MentorWithStats extends Mentor {
   sessionCount: number;
@@ -119,7 +119,7 @@ export const MentorManagement: React.FC = () => {
     }
   };
 
-  const handleDelete = async (mentorId: string) => {
+  const handleDelete = async (/* mentorId: string */) => {
     if (!window.confirm('Möchten Sie diesen Mentor wirklich löschen? Alle zugehörigen Sessions bleiben erhalten.')) {
       return;
     }
@@ -331,7 +331,7 @@ export const MentorManagement: React.FC = () => {
                             Bearbeiten
                           </Button>
                           <Button
-                            onClick={() => handleDelete(mentor.id)}
+                            onClick={() => handleDelete()}
                             variant="danger"
                             size="sm"
                           >

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Download, Filter, Search, Tag, FileText, Loader2 } from 'lucide-react';
-import { Response, Question } from '../../types';
+import type { Response, Question } from '../../types';
 import { aiService } from '../../services/aiService';
 
 interface ResponseAnalyzerProps {

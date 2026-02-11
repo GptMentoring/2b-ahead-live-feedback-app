@@ -81,7 +81,6 @@ export const StepProgress: React.FC<StepProgressProps> = ({
           const stepNumber = index + 1;
           const isCompleted = stepNumber < currentStep;
           const isCurrent = stepNumber === currentStep;
-          const isPending = stepNumber > currentStep;
 
           return (
             <React.Fragment key={index}>

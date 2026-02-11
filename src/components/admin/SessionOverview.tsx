@@ -6,7 +6,7 @@ import { Modal } from '../shared/Modal';
 import { Badge } from '../shared/Badge';
 import { Loader } from '../shared/Loader';
 import { dbService } from '../../services/dbService';
-import { MentorSession, Response, SessionAnalytics, Mentor, SessionStatus } from '../../types';
+import type { MentorSession, Response, SessionAnalytics, Mentor, SessionStatus } from '../../types';
 
 interface SessionWithData extends MentorSession {
   responseCount: number;

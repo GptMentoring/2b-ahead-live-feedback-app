@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { SessionTemplate, Question, SessionSettings } from '../../types/index';
+import type { SessionTemplate } from '../../types/index';
 
 interface SessionTemplatesProps {
   onCreateFromTemplate: (template: SessionTemplate) => Promise<void>;

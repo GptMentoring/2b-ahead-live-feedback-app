@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MentorSession, SessionStatus } from '../../types/index';
+import type { MentorSession, SessionStatus } from '../../types/index';
 
 interface SessionListProps {
   sessions: MentorSession[];
@@ -62,7 +62,7 @@ export default function SessionList({
     });
   };
 
-  const getResponseCount = (sessionId: string) => {
+  const getResponseCount = (_sessionId: string) => {
     // TODO: Fetch from Firebase
     return Math.floor(Math.random() * 50);
   };

@@ -4,13 +4,14 @@ export interface CardProps {
   children: React.ReactNode;
   className?: string;
   hover?: boolean;
+  style?: React.CSSProperties;
 }
 
-export const Card: React.FC<CardProps> = ({ children, className = '', hover = false }) => {
+export const Card: React.FC<CardProps> = ({ children, className = '', hover = false, style }) => {
   const hoverClasses = hover ? 'hover:shadow-2xl hover:border-[#64162D]/20 cursor-pointer transition-all duration-300' : '';
 
   return (
-    <div className={`bg-white rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border-2 border-gray-100 ${hoverClasses} ${className}`}>
+    <div className={`bg-white rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.08)] border-2 border-gray-100 ${hoverClasses} ${className}`} style={style}>
       {children}
     </div>
   );

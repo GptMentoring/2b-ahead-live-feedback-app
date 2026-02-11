@@ -12,18 +12,17 @@ import {
   writeBatch,
   orderBy,
   limit,
-  Unsubscribe,
   updateDoc,
   increment
 } from "firebase/firestore";
+import type { Unsubscribe } from "firebase/firestore";
 import { db } from "./firebaseService";
-import {
+import type {
   Mentor,
   MentorSession,
   Response,
   SessionAnalytics,
-  SessionStatus,
-  LiveUpdate
+  SessionStatus
 } from "../types";
 
 export const dbService = {
