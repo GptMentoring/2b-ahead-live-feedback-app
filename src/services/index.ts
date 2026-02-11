@@ -1,7 +1,28 @@
-// Central export file for all services
-export { db, auth, default as firebaseService } from './firebaseService';
-export { dbService, default as db_service } from './dbService';
-export { aiService, default as ai_service } from './aiService';
-export { qrService, default as qr_service } from './qrService';
-export { pdfService, default as pdf_service } from './pdfService';
-export { utils, default as utilsService } from './utils';
+/**
+ * Central Export for All Services
+ *
+ * Automatically switches between real Firebase and Demo Mode
+ * Import services from here throughout the app:
+ * import { dbService, aiService, qrService } from '@/services';
+ */
+
+import { isDemoMode } from './firebaseService';
+import { dbService as realDbService } from './dbService';
+import { demoDbService } from './demoDbService';
+
+// Export the appropriate dbService based on mode
+export const dbService = isDemoMode ? demoDbService : realDbService;
+
+// Export other services
+export { db, auth, isDemoMode } from './firebaseService';
+export { aiService } from './aiService';
+export { qrService } from './qrService';
+export { pdfService } from './pdfService';
+export { utils } from './utils';
+
+// Log which mode we're in
+if (isDemoMode) {
+  console.log('🎭 Services loaded in DEMO MODE - using mock data from localStorage');
+} else {
+  console.log('🔥 Services loaded with FIREBASE - using real database');
+}
