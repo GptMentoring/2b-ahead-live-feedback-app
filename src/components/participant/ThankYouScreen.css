@@ -1,0 +1,388 @@
+.thank-you-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.thank-you-card {
+  width: 100%;
+  max-width: 560px;
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Success Animation */
+.success-animation {
+  padding: 3rem 2rem 2rem;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.success-circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.success-checkmark {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 3;
+  stroke: white;
+  stroke-miterlimit: 10;
+  box-shadow: inset 0 0 0 white;
+}
+
+.success-circle-path {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 3;
+  stroke-miterlimit: 10;
+  stroke: white;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.success-check-path {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke-width: 3;
+  stroke: white;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Thank You Content */
+.thank-you-content {
+  padding: 2rem;
+  text-align: center;
+}
+
+.thank-you-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 0.75rem;
+}
+
+.thank-you-message {
+  font-size: 1.125rem;
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+
+.session-info-box {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border: 2px solid rgba(102, 126, 234, 0.2);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.session-info-box h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #667eea;
+  margin: 0 0 0.5rem;
+}
+
+.session-info-box p {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Action Buttons */
+.thank-you-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 2rem 2rem;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.action-button.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.action-button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.action-button.secondary {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.action-button.secondary:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* Share Section */
+.share-section {
+  padding: 2rem;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+}
+
+.share-section h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+.share-section > p {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.share-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.share-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.share-button:hover {
+  border-color: #667eea;
+  color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+.share-button svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.share-button.copied {
+  background: #f0fdf4;
+  border-color: #10b981;
+  color: #10b981;
+}
+
+/* Access Code Display */
+.access-code-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+}
+
+.access-code-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.access-code {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'Monaco', 'Courier New', monospace;
+  color: #667eea;
+  letter-spacing: 0.25rem;
+}
+
+/* Footer */
+.thank-you-footer {
+  padding: 1.5rem;
+  text-align: center;
+  background: #f3f4f6;
+  border-top: 1px solid #e5e7eb;
+}
+
+.thank-you-footer p {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Back Button */
+.back-to-thanks-button {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.back-to-thanks-button:hover {
+  border-color: #667eea;
+  color: #667eea;
+  transform: translateX(-2px);
+}
+
+.back-to-thanks-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Mobile Optimization */
+@media (max-width: 640px) {
+  .thank-you-container {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .thank-you-card {
+    max-width: none;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+
+  .success-animation {
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  .success-circle {
+    width: 100px;
+    height: 100px;
+  }
+
+  .success-checkmark {
+    width: 100px;
+    height: 100px;
+  }
+
+  .thank-you-content {
+    padding: 1.5rem;
+  }
+
+  .thank-you-title {
+    font-size: 1.875rem;
+  }
+
+  .thank-you-message {
+    font-size: 1rem;
+  }
+
+  .thank-you-actions {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .share-section {
+    padding: 1.5rem;
+  }
+
+  .share-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .access-code {
+    font-size: 1.25rem;
+    letter-spacing: 0.2rem;
+  }
+
+  .back-to-thanks-button {
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Touch Target Optimization */
+@media (pointer: coarse) {
+  .action-button,
+  .share-button,
+  .back-to-thanks-button {
+    min-height: 48px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .thank-you-container {
+    background: white;
+  }
+
+  .thank-you-actions,
+  .share-section,
+  .back-to-thanks-button {
+    display: none;
+  }
+}
