@@ -20,6 +20,7 @@ export { qrService } from './qrService';
 export { pdfService } from './pdfService';
 export { utils } from './utils';
 export { integrationService, autoSyncOnSessionComplete } from './integrationService';
+export { sessionGeneratorService } from './sessionGeneratorService';
 
 // Log which mode we're in
 if (isDemoMode) {

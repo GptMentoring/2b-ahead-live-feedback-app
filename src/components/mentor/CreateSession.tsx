@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Question, SessionSettings } from '../../types/index';
 import QuestionBuilder from './QuestionBuilder';
+import AISessionGenerator from './AISessionGenerator';
 
 interface CreateSessionProps {
   onCreateSession: (sessionData: {
@@ -35,6 +36,9 @@ export default function CreateSession({ onCreateSession }: CreateSessionProps) {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [isAddingQuestion, setIsAddingQuestion] = useState(false);
   const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null);
+
+  // AI Generator
+  const [showAIGenerator, setShowAIGenerator] = useState(false);
 
   const steps: { id: Step; label: string; icon: string }[] = [
     { id: 'details', label: 'Details', icon: '📝' },
@@ -118,6 +122,15 @@ export default function CreateSession({ onCreateSession }: CreateSessionProps) {
   };
 
   const handleCreateSession = async () => {
+    if (!title.trim()) {
+      alert('Bitte gib einen Titel ein');
+      return;
+    }
+    if (questions.length === 0) {
+      alert('Bitte füge mindestens eine Frage hinzu');
+      return;
+    }
+
     setLoading(true);
     try {
       await onCreateSession({
@@ -126,13 +139,38 @@ export default function CreateSession({ onCreateSession }: CreateSessionProps) {
         questions,
         settings
       });
-      navigate('/mentor/sessions');
+      navigate('/mentor');
     } catch (error) {
       console.error('Error creating session:', error);
-      alert('Fehler beim Erstellen der Session');
+      const errorMessage = error instanceof Error ? error.message : 'Unbekannter Fehler';
+      alert(`Fehler beim Erstellen der Session:\n${errorMessage}\n\nBitte versuche es erneut oder kontaktiere den Support.`);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleAIGenerate = (data: {
+    title: string;
+    description: string;
+    questions: Omit<Question, 'id'>[];
+    settings: SessionSettings;
+  }) => {
+    setTitle(data.title);
+    setDescription(data.description);
+    setSettings(data.settings);
+
+    // Add IDs to questions
+    const questionsWithIds: Question[] = data.questions.map((q, index) => ({
+      ...q,
+      id: `q_${Date.now()}_${index}_${Math.random().toString(36).substr(2, 9)}`,
+      order: index
+    }));
+
+    setQuestions(questionsWithIds);
+    setShowAIGenerator(false);
+
+    // Auto-advance to review step
+    setCurrentStep('review');
   };
 
   const renderStepIndicator = () => (
@@ -508,7 +546,19 @@ export default function CreateSession({ onCreateSession }: CreateSessionProps) {
         >
           ← Zurück zu Sessions
         </button>
-        <h1 className="text-2xl font-bold text-gray-900">Neue Session erstellen</h1>
+        <div className="flex items-center justify-between">
+          <h1 className="text-2xl font-bold text-gray-900">Neue Session erstellen</h1>
+          <button
+            onClick={() => setShowAIGenerator(true)}
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all shadow-lg hover:shadow-xl"
+          >
+            <span className="text-xl">✨</span>
+            <span className="font-medium">AI Session Generator</span>
+          </button>
+        </div>
+        <p className="text-sm text-gray-600 mt-2">
+          Erstelle manuell Schritt für Schritt oder nutze den AI Generator für schnelle Ergebnisse
+        </p>
       </div>
 
       {renderStepIndicator()}
@@ -549,6 +599,14 @@ export default function CreateSession({ onCreateSession }: CreateSessionProps) {
             </button>
           )}
         </div>
+      )}
+
+      {/* AI Session Generator Modal */}
+      {showAIGenerator && (
+        <AISessionGenerator
+          onGenerate={handleAIGenerate}
+          onClose={() => setShowAIGenerator(false)}
+        />
       )}
     </div>
   );
