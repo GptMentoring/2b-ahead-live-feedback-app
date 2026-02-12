@@ -4,7 +4,7 @@
  * Automatically generates Mentimeter-style sessions from text input using Google Gemini
  */
 
-import type { Question, QuestionType, MentorSession, SessionSettings } from '../types';
+import type { Question, QuestionType, SessionSettings } from '../types';
 
 const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 

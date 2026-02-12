@@ -15,7 +15,7 @@ import {
   updateDoc,
   increment
 } from "firebase/firestore";
-import type { Unsubscribe } from "firebase/firestore";
+import type { Unsubscribe, Firestore } from "firebase/firestore";
 import { db } from "./firebaseService";
 import type {
   Mentor,
@@ -25,6 +25,15 @@ import type {
   SessionStatus
 } from "../types";
 
+// Ensure db is not null - this service should only be used when Firebase is configured
+// The services/index.ts switches to demoDbService when in demo mode
+const getDb = (): Firestore => {
+  if (!db) {
+    throw new Error("Firebase is not initialized. Use demoDbService instead.");
+  }
+  return db;
+};
+
 export const dbService = {
   // ============================================
   // MENTOR OPERATIONS
@@ -32,7 +41,7 @@ export const dbService = {
 
   async getMentor(email: string): Promise<Mentor | null> {
     try {
-      const q = query(collection(db, "mentors"), where("email", "==", email));
+      const q = query(collection(getDb(),"mentors"), where("email", "==", email));
       const querySnapshot = await getDocs(q);
       if (!querySnapshot.empty) {
         return querySnapshot.docs[0].data() as Mentor;
@@ -46,7 +55,7 @@ export const dbService = {
 
   async saveMentor(mentor: Mentor): Promise<void> {
     try {
-      await setDoc(doc(db, "mentors", mentor.id), mentor);
+      await setDoc(doc(getDb(),"mentors", mentor.id), mentor);
     } catch (error) {
       console.error("Error saving mentor:", error);
       throw new Error("Fehler beim Speichern des Mentors.");
@@ -55,7 +64,7 @@ export const dbService = {
 
   async getAllMentors(): Promise<Mentor[]> {
     try {
-      const querySnapshot = await getDocs(collection(db, "mentors"));
+      const querySnapshot = await getDocs(collection(getDb(),"mentors"));
       return querySnapshot.docs.map(doc => doc.data() as Mentor);
     } catch (error) {
       console.error("Error getting all mentors:", error);
@@ -69,7 +78,7 @@ export const dbService = {
 
   async getSession(sessionId: string): Promise<MentorSession | null> {
     try {
-      const docRef = doc(db, "sessions", sessionId);
+      const docRef = doc(getDb(),"sessions", sessionId);
       const docSnap = await getDoc(docRef);
       return docSnap.exists() ? docSnap.data() as MentorSession : null;
     } catch (error) {
@@ -80,7 +89,7 @@ export const dbService = {
 
   async getSessionByAccessCode(accessCode: string): Promise<MentorSession | null> {
     try {
-      const q = query(collection(db, "sessions"), where("accessCode", "==", accessCode));
+      const q = query(collection(getDb(),"sessions"), where("accessCode", "==", accessCode));
       const querySnapshot = await getDocs(q);
       if (!querySnapshot.empty) {
         return querySnapshot.docs[0].data() as MentorSession;
@@ -94,7 +103,7 @@ export const dbService = {
 
   async saveSession(session: MentorSession): Promise<void> {
     try {
-      await setDoc(doc(db, "sessions", session.id), session);
+      await setDoc(doc(getDb(),"sessions", session.id), session);
     } catch (error) {
       console.error("Error saving session:", error);
       throw new Error("Fehler beim Speichern der Session.");
@@ -103,7 +112,7 @@ export const dbService = {
 
   async updateSessionStatus(sessionId: string, status: SessionStatus): Promise<void> {
     try {
-      const docRef = doc(db, "sessions", sessionId);
+      const docRef = doc(getDb(),"sessions", sessionId);
       const updates: any = { status };
 
       if (status === 'active') {
@@ -122,7 +131,7 @@ export const dbService = {
   async getMentorSessions(mentorId: string): Promise<MentorSession[]> {
     try {
       const q = query(
-        collection(db, "sessions"),
+        collection(getDb(),"sessions"),
         where("mentorId", "==", mentorId),
         orderBy("createdAt", "desc")
       );
@@ -136,18 +145,18 @@ export const dbService = {
 
   async deleteSession(sessionId: string): Promise<void> {
     try {
-      const batch = writeBatch(db);
+      const batch = writeBatch(getDb());
 
       // Delete session
-      batch.delete(doc(db, "sessions", sessionId));
+      batch.delete(doc(getDb(),"sessions", sessionId));
 
       // Delete all responses
-      const responsesQuery = query(collection(db, "responses"), where("sessionId", "==", sessionId));
+      const responsesQuery = query(collection(getDb(),"responses"), where("sessionId", "==", sessionId));
       const responsesSnapshot = await getDocs(responsesQuery);
       responsesSnapshot.docs.forEach(doc => batch.delete(doc.ref));
 
       // Delete analytics
-      batch.delete(doc(db, "analytics", sessionId));
+      batch.delete(doc(getDb(),"analytics", sessionId));
 
       await batch.commit();
     } catch (error) {
@@ -162,10 +171,10 @@ export const dbService = {
 
   async saveResponse(response: Response): Promise<void> {
     try {
-      await setDoc(doc(db, "responses", response.id), response);
+      await setDoc(doc(getDb(),"responses", response.id), response);
 
       // Increment response count in analytics
-      const analyticsRef = doc(db, "analytics", response.sessionId);
+      const analyticsRef = doc(getDb(),"analytics", response.sessionId);
       await updateDoc(analyticsRef, {
         totalResponses: increment(1),
         updatedAt: Date.now()
@@ -181,7 +190,7 @@ export const dbService = {
   async getSessionResponses(sessionId: string): Promise<Response[]> {
     try {
       const q = query(
-        collection(db, "responses"),
+        collection(getDb(),"responses"),
         where("sessionId", "==", sessionId),
         orderBy("submittedAt", "desc")
       );
@@ -195,7 +204,7 @@ export const dbService = {
 
   async getResponseById(responseId: string): Promise<Response | null> {
     try {
-      const docRef = doc(db, "responses", responseId);
+      const docRef = doc(getDb(),"responses", responseId);
       const docSnap = await getDoc(docRef);
       return docSnap.exists() ? docSnap.data() as Response : null;
     } catch (error) {
@@ -209,10 +218,10 @@ export const dbService = {
       const response = await this.getResponseById(responseId);
       if (!response) return;
 
-      await deleteDoc(doc(db, "responses", responseId));
+      await deleteDoc(doc(getDb(),"responses", responseId));
 
       // Decrement response count in analytics
-      const analyticsRef = doc(db, "analytics", response.sessionId);
+      const analyticsRef = doc(getDb(),"analytics", response.sessionId);
       await updateDoc(analyticsRef, {
         totalResponses: increment(-1),
         updatedAt: Date.now()
@@ -231,7 +240,7 @@ export const dbService = {
 
   async getAnalytics(sessionId: string): Promise<SessionAnalytics | null> {
     try {
-      const docRef = doc(db, "analytics", sessionId);
+      const docRef = doc(getDb(),"analytics", sessionId);
       const docSnap = await getDoc(docRef);
       return docSnap.exists() ? docSnap.data() as SessionAnalytics : null;
     } catch (error) {
@@ -242,7 +251,7 @@ export const dbService = {
 
   async saveAnalytics(analytics: SessionAnalytics): Promise<void> {
     try {
-      await setDoc(doc(db, "analytics", analytics.sessionId), analytics);
+      await setDoc(doc(getDb(),"analytics", analytics.sessionId), analytics);
     } catch (error) {
       console.error("Error saving analytics:", error);
       throw new Error("Fehler beim Speichern der Analytics.");
@@ -251,7 +260,7 @@ export const dbService = {
 
   async updateAnalytics(sessionId: string, updates: Partial<SessionAnalytics>): Promise<void> {
     try {
-      const docRef = doc(db, "analytics", sessionId);
+      const docRef = doc(getDb(),"analytics", sessionId);
       await updateDoc(docRef, { ...updates, updatedAt: Date.now() });
     } catch (error) {
       console.error("Error updating analytics:", error);
@@ -264,7 +273,7 @@ export const dbService = {
   // ============================================
 
   subscribeToSession(sessionId: string, callback: (session: MentorSession | null) => void): Unsubscribe {
-    const docRef = doc(db, "sessions", sessionId);
+    const docRef = doc(getDb(),"sessions", sessionId);
     return onSnapshot(docRef, (docSnap) => {
       if (docSnap.exists()) {
         callback(docSnap.data() as MentorSession);
@@ -279,7 +288,7 @@ export const dbService = {
 
   subscribeToSessionResponses(sessionId: string, callback: (responses: Response[]) => void): Unsubscribe {
     const q = query(
-      collection(db, "responses"),
+      collection(getDb(),"responses"),
       where("sessionId", "==", sessionId),
       orderBy("submittedAt", "desc")
     );
@@ -294,7 +303,7 @@ export const dbService = {
   },
 
   subscribeToAnalytics(sessionId: string, callback: (analytics: SessionAnalytics | null) => void): Unsubscribe {
-    const docRef = doc(db, "analytics", sessionId);
+    const docRef = doc(getDb(),"analytics", sessionId);
     return onSnapshot(docRef, (docSnap) => {
       if (docSnap.exists()) {
         callback(docSnap.data() as SessionAnalytics);
@@ -309,7 +318,7 @@ export const dbService = {
 
   subscribeToMentorSessions(mentorId: string, callback: (sessions: MentorSession[]) => void): Unsubscribe {
     const q = query(
-      collection(db, "sessions"),
+      collection(getDb(),"sessions"),
       where("mentorId", "==", mentorId),
       orderBy("createdAt", "desc")
     );
@@ -329,9 +338,9 @@ export const dbService = {
 
   async batchDeleteResponses(responseIds: string[]): Promise<void> {
     try {
-      const batch = writeBatch(db);
+      const batch = writeBatch(getDb());
       responseIds.forEach(id => {
-        batch.delete(doc(db, "responses", id));
+        batch.delete(doc(getDb(),"responses", id));
       });
       await batch.commit();
     } catch (error) {
@@ -372,7 +381,7 @@ export const dbService = {
   async getActiveSessions(): Promise<MentorSession[]> {
     try {
       const q = query(
-        collection(db, "sessions"),
+        collection(getDb(),"sessions"),
         where("status", "==", "active"),
         orderBy("startedAt", "desc")
       );
@@ -387,7 +396,7 @@ export const dbService = {
   async getRecentResponses(limit_count: number = 10): Promise<Response[]> {
     try {
       const q = query(
-        collection(db, "responses"),
+        collection(getDb(),"responses"),
         orderBy("submittedAt", "desc"),
         limit(limit_count)
       );
@@ -401,7 +410,7 @@ export const dbService = {
 
   async getSessionResponseCount(sessionId: string): Promise<number> {
     try {
-      const q = query(collection(db, "responses"), where("sessionId", "==", sessionId));
+      const q = query(collection(getDb(),"responses"), where("sessionId", "==", sessionId));
       const querySnapshot = await getDocs(q);
       return querySnapshot.size;
     } catch (error) {

@@ -4,7 +4,7 @@
  */
 
 import type { Mentor, MentorSession, Response, SessionAnalytics } from '../types';
-import { getDemoData, saveDemoData, demoMentor, demoSessions, demoResponses, demoAnalytics } from './mockData';
+import { getDemoData, saveDemoData, demoMentor } from './mockData';
 
 // Simulate async delays for realism
 const delay = (ms: number = 300) => new Promise(resolve => setTimeout(resolve, ms));

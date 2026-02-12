@@ -7,7 +7,7 @@
 import React, { useState } from 'react';
 import { sessionGeneratorService } from '../../services/sessionGeneratorService';
 import type { Question, SessionSettings } from '../../types';
-import { Button, Card, Input, Loader } from '../shared';
+import { Button, Card, Loader } from '../shared';
 
 interface AISessionGeneratorProps {
   onGenerate: (data: {
