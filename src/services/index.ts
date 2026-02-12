@@ -19,6 +19,7 @@ export { aiService } from './aiService';
 export { qrService } from './qrService';
 export { pdfService } from './pdfService';
 export { utils } from './utils';
+export { integrationService, autoSyncOnSessionComplete } from './integrationService';
 
 // Log which mode we're in
 if (isDemoMode) {
