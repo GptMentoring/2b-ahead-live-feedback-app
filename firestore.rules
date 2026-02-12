@@ -17,9 +17,16 @@ service cloud.firestore {
     match /mentors/{mentorId} {
       // Allow read for authenticated users
       allow read: if isAuthenticated();
-      // Allow write only for the mentor themselves
-      allow create, update: if isAuthenticated();
-      allow delete: if isOwner(mentorId);
+      // Allow users to create their own mentor profile
+      // (mentorId should match Firebase Auth UID)
+      allow create: if isAuthenticated() && request.auth.uid == mentorId;
+      // Allow users to update their own profile
+      allow update: if isAuthenticated() && (
+        request.auth.uid == mentorId ||
+        request.auth.uid == resource.data.id
+      );
+      // Allow users to delete their own profile
+      allow delete: if isAuthenticated() && request.auth.uid == resource.data.id;
     }
 
     // Sessions collection

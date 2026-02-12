@@ -6,29 +6,50 @@ import { LOGO_URL } from '../constants';
 
 const LandingPage: React.FC = () => {
   const navigate = useNavigate();
-  const { mentor, login, logout } = useAuth();
+  const { mentor, login, register, logout } = useAuth();
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showJoinModal, setShowJoinModal] = useState(false);
+  const [isRegisterMode, setIsRegisterMode] = useState(false);
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [accessCode, setAccessCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleMentorLogin = async (e: React.FormEvent) => {
+  const handleMentorAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setIsLoading(true);
 
     try {
-      await login(email, name);
+      if (isRegisterMode) {
+        if (!name.trim()) {
+          setError('Bitte gib deinen Namen ein');
+          setIsLoading(false);
+          return;
+        }
+        await register(email, password, name);
+      } else {
+        await login(email, password);
+      }
+
       setShowLoginModal(false);
+      setIsRegisterMode(false);
+      setEmail('');
+      setPassword('');
+      setName('');
       navigate('/mentor');
-    } catch (err) {
-      setError('Login fehlgeschlagen. Bitte versuche es erneut.');
+    } catch (err: any) {
+      setError(err.message || (isRegisterMode ? 'Registrierung fehlgeschlagen' : 'Login fehlgeschlagen'));
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const toggleAuthMode = () => {
+    setIsRegisterMode(!isRegisterMode);
+    setError('');
   };
 
   const handleJoinSession = (e: React.FormEvent) => {
@@ -237,33 +258,41 @@ const LandingPage: React.FC = () => {
         </div>
       </footer>
 
-      {/* Mentor Login Modal */}
+      {/* Mentor Login/Register Modal */}
       {showLoginModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 animate-fade-in">
           <Card className="w-full max-w-md animate-scale-in">
             <CardBody>
               <div className="flex justify-between items-center mb-6">
-                <h2 className="text-2xl font-bold text-gray-900">Als Mentor anmelden</h2>
+                <h2 className="text-2xl font-bold text-gray-900">
+                  {isRegisterMode ? 'Als Mentor registrieren' : 'Als Mentor anmelden'}
+                </h2>
                 <button
-                  onClick={() => setShowLoginModal(false)}
+                  onClick={() => {
+                    setShowLoginModal(false);
+                    setIsRegisterMode(false);
+                    setError('');
+                  }}
                   className="text-gray-400 hover:text-gray-600 text-2xl"
                 >
                   ×
                 </button>
               </div>
-              <form onSubmit={handleMentorLogin} className="space-y-4">
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Name
-                  </label>
-                  <Input
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Dein Name"
-                    required
-                  />
-                </div>
+              <form onSubmit={handleMentorAuth} className="space-y-4">
+                {isRegisterMode && (
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Name
+                    </label>
+                    <Input
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Dein Name"
+                      required={isRegisterMode}
+                    />
+                  </div>
+                )}
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
                     E-Mail
@@ -276,14 +305,44 @@ const LandingPage: React.FC = () => {
                     required
                   />
                 </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Passwort
+                  </label>
+                  <Input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder={isRegisterMode ? "Mindestens 6 Zeichen" : "Dein Passwort"}
+                    required
+                    minLength={6}
+                  />
+                  {isRegisterMode && (
+                    <p className="text-xs text-gray-500 mt-1">Mindestens 6 Zeichen erforderlich</p>
+                  )}
+                </div>
                 {error && (
                   <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm">{error}</div>
                 )}
                 <Button type="submit" fullWidth disabled={isLoading}>
-                  {isLoading ? 'Anmelden...' : 'Anmelden'}
+                  {isLoading
+                    ? (isRegisterMode ? 'Registriere...' : 'Anmelden...')
+                    : (isRegisterMode ? 'Registrieren' : 'Anmelden')}
                 </Button>
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={toggleAuthMode}
+                    className="text-sm text-primary hover:underline"
+                  >
+                    {isRegisterMode
+                      ? 'Bereits registriert? Jetzt anmelden'
+                      : 'Noch kein Account? Jetzt registrieren'}
+                  </button>
+                </div>
                 <p className="text-sm text-gray-500 text-center">
-                  Mit der Anmeldung akzeptierst du unsere Datenschutzbestimmungen
+                  Mit der {isRegisterMode ? 'Registrierung' : 'Anmeldung'} akzeptierst du unsere
+                  Datenschutzbestimmungen
                 </p>
               </form>
             </CardBody>
